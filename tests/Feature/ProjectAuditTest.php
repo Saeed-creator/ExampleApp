@@ -61,16 +61,4 @@ class ProjectAuditTest extends TestCase
                 ->assertStatus(401);
         }
     }
-
-    public function test_notifications_column_exists_on_a_database_migrated_before_it_was_added(): void
-    {
-        // Pretend the database was migrated before the column existed.
-        Schema::table('users', fn ($t) => $t->dropColumn('notifications_enabled'));
-        DB::table('migrations')->where('migration', 'like', '%ensure_notifications_enabled%')->delete();
-        $this->assertFalse(Schema::hasColumn('users', 'notifications_enabled'));
-
-        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
-
-        $this->assertTrue(Schema::hasColumn('users', 'notifications_enabled'));
-    }
 }

@@ -25,6 +25,8 @@ return new class extends Migration
             $table->string('access_level', 10)->default('free');
             $table->string('timezone')->default('UTC');
             $table->boolean('notifications_enabled')->default(true);
+            // Local date on which the daily push was last sent (kept in the DB so a redeploy can't send it twice).
+            $table->date('daily_push_sent_on')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

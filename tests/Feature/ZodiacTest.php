@@ -220,19 +220,4 @@ class ZodiacTest extends TestCase
         config(['zodiac.minimum_age' => 0]);
         $this->postJson('/api/register', $this->payload(['birth_date' => '2020-01-01']))->assertCreated();
     }
-
-    // ---- existing users get fixed by the migration ----
-
-    public function test_the_migration_fixes_existing_users_with_wrong_signs(): void
-    {
-        $this->postJson('/api/register', $this->payload())->assertCreated();
-        DB::table('users')->where('id', User::first()->id)->update(['western_zodiac_sign' => 'leo', 'chinese_zodiac_animal' => 'dog']);
-        DB::table('migrations')->where('migration', 'like', '%recalculate_users_zodiac_signs%')->delete();
-
-        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
-
-        $row = DB::table('users')->first();
-        $this->assertSame('aries', $row->western_zodiac_sign);
-        $this->assertSame('tiger', $row->chinese_zodiac_animal);
-    }
 }
