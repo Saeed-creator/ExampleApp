@@ -14,6 +14,19 @@ class NotificationSwitchTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // The daily push is due at 07:30 local time; the test users are in UTC.
+        \Illuminate\Support\Carbon::setTestNow('2026-11-17 07:30:00 UTC');
+    }
+
+    protected function tearDown(): void
+    {
+        \Illuminate\Support\Carbon::setTestNow();
+        parent::tearDown();
+    }
+
     private function register(string $email = 'jane@example.com'): array
     {
         return $this->postJson('/api/register', [
@@ -119,7 +132,7 @@ class NotificationSwitchTest extends TestCase
         $this->userDueForPush('on@example.com', true);
         $this->userDueForPush('off@example.com', false);
 
-        $this->artisan('predictions:notify', ['--hour' => now('UTC')->hour])->assertSuccessful();
+        $this->artisan('predictions:notify', [])->assertSuccessful();
 
         $this->assertSame(['tok-on@example.com'], $fake->sent);
     }
@@ -131,11 +144,11 @@ class NotificationSwitchTest extends TestCase
         $token = $this->token();
 
         $this->withToken($token)->patchJson('/api/profile', ['notifications_enabled' => false])->assertOk();
-        $this->artisan('predictions:notify', ['--hour' => now('UTC')->hour])->assertSuccessful();
+        $this->artisan('predictions:notify', [])->assertSuccessful();
         $this->assertSame([], $fake->sent);
 
         $this->withToken($token)->patchJson('/api/profile', ['notifications_enabled' => true])->assertOk();
-        $this->artisan('predictions:notify', ['--hour' => now('UTC')->hour])->assertSuccessful();
+        $this->artisan('predictions:notify', [])->assertSuccessful();
         $this->assertSame(['tok-jane@example.com'], $fake->sent);
     }
 

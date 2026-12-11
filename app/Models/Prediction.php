@@ -24,16 +24,6 @@ class Prediction extends Model
         'prediction_text',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'western_zodiac_sign' => WesternZodiacSign::class,
-            'chinese_zodiac_animal' => ChineseZodiacAnimal::class,
-            'language' => Language::class,
-            'access_level' => AccessLevel::class,
-            'prediction_date' => 'date',
-        ];
-    }
         public function scopeForUser(Builder $query, User $user, string $date): Builder
     {
         // Works whether the attribute is a plain string or a backed enum.

@@ -4,3 +4,6 @@
 node_modules
 vendor
 storage/logs/*
+storage/app/firebase*
+*firebase*adminsdk*.json
+_.env

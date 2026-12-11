@@ -28,7 +28,7 @@ class User extends Authenticatable
         'notifications_enabled',
     ];
 
-    // Laravel 10 reads the $casts property (the casts() method below is only used from Laravel 11).
+    // Laravel 10 reads the $casts property (a casts() method is only used from Laravel 11).
     protected $casts = [
         'notifications_enabled' => 'boolean',
     ];
@@ -38,18 +38,6 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'western_zodiac_sign' => WesternZodiacSign::class,
-            'chinese_zodiac_animal' => ChineseZodiacAnimal::class,
-            'language' => Language::class,
-            'access_level' => AccessLevel::class,
-            'birth_date' => 'date',
-        ];
-    }
     public function deviceTokens(): HasMany
     {
         return $this->hasMany(DeviceToken::class);

@@ -12,7 +12,10 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    // The app runs behind Railway's reverse proxy. Without this, $request->ip() is the
+    // proxy's address for every visitor, so the per-IP rate limits (login, forgot-password...)
+    // would be shared by ALL users and answer 429 to everyone after a few requests.
+    protected $proxies = '*';
 
     /**
      * The headers that should be used to detect proxies.

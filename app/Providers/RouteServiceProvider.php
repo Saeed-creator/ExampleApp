@@ -36,6 +36,14 @@ class RouteServiceProvider extends ServiceProvider
         });
     }
 
+    /** Lower-cased email for a limiter key; empty when the app sent something that is not a string. */
+    private function emailKey(Request $request): string
+    {
+        $email = $request->input('email');
+
+        return is_string($email) ? strtolower(trim($email)) : '';
+    }
+
     /**
      * Configure the rate limiters for the application.
      */
@@ -49,7 +57,7 @@ class RouteServiceProvider extends ServiceProvider
         // referenced by the routes but never defined, which made every request answer 429.
         RateLimiter::for('auth-login', fn (Request $request) => [
             Limit::perMinute(10)->by('login|'.$request->ip()),
-            Limit::perMinute(5)->by('login|'.strtolower((string) $request->input('email')).'|'.$request->ip()),
+            Limit::perMinute(5)->by('login|'.$this->emailKey($request).'|'.$request->ip()),
         ]);
         RateLimiter::for('auth-register', fn (Request $request) => Limit::perMinute(10)->by('register|'.$request->ip()));
         RateLimiter::for('web-account-actions', fn (Request $request) => Limit::perMinute(10)->by('web|'.$request->ip()));
@@ -57,11 +65,11 @@ class RouteServiceProvider extends ServiceProvider
         // Forgot password: asking for a code, and trying a code.
         RateLimiter::for('forgot-password', fn (Request $request) => [
             Limit::perMinute(5)->by('forgot|'.$request->ip()),
-            Limit::perHour(5)->by('forgot|'.strtolower((string) $request->input('email'))),
+            Limit::perHour(5)->by('forgot|'.$this->emailKey($request)),
         ]);
         RateLimiter::for('reset-password', fn (Request $request) => [
             Limit::perMinute(10)->by('reset|'.$request->ip()),
-            Limit::perMinute(5)->by('reset|'.strtolower((string) $request->input('email'))),
+            Limit::perMinute(5)->by('reset|'.$this->emailKey($request)),
         ]);
     }
 }

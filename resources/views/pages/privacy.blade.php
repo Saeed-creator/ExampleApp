@@ -2,7 +2,7 @@
 @section('title', 'Privacy Policy')
 @section('content')
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: {{ date('F j, Y') }} · {{ config('zodiac.company_name') }}</p>
+<p class="muted">Last updated: {{ config('zodiac.privacy_updated') }} · {{ config('zodiac.company_name') }}</p>
 
 <p>This policy explains what {{ config('app.name') }} (“the app”) collects, why, where it is kept, and how you can delete it.</p>
 
@@ -18,14 +18,17 @@
 </ul>
 <p>We do not collect your precise location, contacts, photos or payment information, and we do not sell your personal data.</p>
 
+<h2>Advertising (Google AdMob)</h2>
+<p>Free accounts see ads provided by <strong>Google AdMob</strong>. To show ads, Google and its partners may use your device’s <strong>advertising ID</strong> (Android Advertising ID, or the iOS IDFA — on iOS only if you allow tracking when asked), your IP address and basic device and app-usage information. Where required (EU/UK/EEA), the app first shows Google’s consent form so you can accept or refuse personalised ads, and you can change that choice later. You can also reset or disable the advertising ID in your device settings. Paid accounts do not see ads. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads">how Google uses data from partner apps</a>.</p>
+
 <h2>Why we use it</h2>
-<p>Only to provide the app: creating your account, showing your daily prediction, sending the notifications you allowed, and keeping the service secure (for example, limiting repeated login attempts).</p>
+<p>Only to provide the app: creating your account, showing your daily prediction, sending the notifications you allowed, emailing you a verification code when you ask to reset your password, and keeping the service secure (for example, limiting repeated login attempts).</p>
 
 <h2>Where it is stored and who processes it</h2>
-<p>Your data is stored on our servers and database with our hosting provider. Push tokens are shared with Google (Firebase) and Apple solely to deliver notifications. We do not share your data with anyone else except when required by law.</p>
+<p>Your data is stored on our servers and database with our hosting provider. Push tokens are shared with Google (Firebase) and Apple solely to deliver notifications. Advertising data is handled by Google AdMob as described above. Password-reset emails are sent through our email provider. We do not share your data with anyone else except when required by law.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep your data for as long as your account exists. When you delete your account, your profile, date of birth, zodiac data, login tokens, push tokens are permanently deleted right away. We do not retain anything after deletion.</p>
+<p>We keep your data for as long as your account exists. When you delete your account, your profile, date of birth, zodiac data, login tokens, push tokens and any pending password-reset code are permanently deleted right away. A password-reset code is stored only as a one-way hash and expires after 10 minutes. We do not retain anything after deletion.</p>
 
 <h2>Your choices and rights</h2>
 <ul>

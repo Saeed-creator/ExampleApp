@@ -39,7 +39,12 @@ return [
         // awkward: put the whole key here, either as raw JSON or base64-encoded JSON.
         'credentials_json' => env('FIREBASE_CREDENTIALS_JSON'),
 
-        // Local hour (0-23, in each user's own timezone) for the daily push.
-        'daily_hour' => (int) env('FCM_DAILY_HOUR', 8),
+        // Local time (in each user's own timezone) of the daily push: 07:30 by default.
+        'daily_hour' => (int) env('FCM_DAILY_HOUR', 7),
+        'daily_minute' => (int) env('FCM_DAILY_MINUTE', 30),
+
+        // How many minutes after that time a user can still receive it (retry window if a run was missed
+        // or the prediction was created late). Each user gets at most one push per day.
+        'daily_window_minutes' => (int) env('FCM_DAILY_WINDOW_MINUTES', 30),
     ],
 ];

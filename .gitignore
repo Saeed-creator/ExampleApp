@@ -6,3 +6,7 @@
 # Firebase service-account keys are secrets: never commit them.
 firebase-credentials*.json
 *-firebase-adminsdk-*.json
+# Never commit dependencies or the production env file
+/vendor
+/node_modules
+_.env

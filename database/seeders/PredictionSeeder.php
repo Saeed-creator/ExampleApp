@@ -22,7 +22,7 @@ class PredictionSeeder extends Seeder
         $accessLevels = AccessLevel::cases();
 
         $startDate = Carbon::now()->startOfMonth();
-        $endDate = Carbon::now()->endOfMonth();
+        $endDate = Carbon::now()->addMonthsNoOverflow(max(0, config('zodiac.seed_months', 2) - 1))->endOfMonth();
 
         $batch = [];
         $batchSize = 250;

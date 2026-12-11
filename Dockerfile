@@ -40,4 +40,7 @@ RUN chown -R www-data:www-data \
 EXPOSE 8080
 
 # Start Laravel
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8080"]
+RUN chmod +x /var/www/html/start.sh
+
+# start.sh: migrate, optional scheduler (RUN_SCHEDULER=1), then artisan serve
+CMD ["sh", "/var/www/html/start.sh"]

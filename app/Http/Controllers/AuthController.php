@@ -10,6 +10,7 @@ use App\Http\Requests\RegisterRequest;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\JsonResponse;
 use App\Models\User;
+use App\Support\ZodiacCalculator;
 
 class AuthController extends Controller
 {
@@ -42,8 +43,9 @@ class AuthController extends Controller
                 ],
                 'token' => $token,
             ],
-        ],201);
+        ], 200);
     }
+
     public function register(RegisterRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -53,8 +55,8 @@ class AuthController extends Controller
             'email' => strtolower($data['email']),
             'password' => Hash::make($data['password']),
             'birth_date' => $data['birth_date'],
-            'western_zodiac_sign' => $data['western_zodiac_sign'],
-            'chinese_zodiac_animal' => $data['chinese_zodiac_animal'],
+            // Calculated here from the birth date: never trust the signs sent by the app.
+            ...ZodiacCalculator::fromBirthDate($data['birth_date']),
             'language' => $data['language'],
             'access_level' => AccessLevel::FREE,
             'timezone' => $data['timezone'],

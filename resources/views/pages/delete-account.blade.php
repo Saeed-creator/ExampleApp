@@ -23,7 +23,7 @@
         <button class="danger" type="submit">Permanently delete my account</button>
     </form>
 </div>
-<p class="muted">Forgot your password? Email <a href="mailto:{{ config('zodiac.support_email') }}">{{ config('zodiac.support_email') }}</a> from the address you registered with.</p>
+<p class="muted">Forgot your password? Tap “Forgot password?” on the app’s login screen to get an emailed code, or email <a href="mailto:{{ config('zodiac.support_email') }}">{{ config('zodiac.support_email') }}</a> from the address you registered with.</p>
 
 <h2>What is deleted</h2>
 <p>Your profile (name, email, date of birth, language, time zone), zodiac data, login tokens, and push-notification tokens are deleted immediately and permanently. Nothing is retained.</p>

@@ -1,6 +1,6 @@
 # Push notifications (Firebase Cloud Messaging)
 
-Every morning at 8:00 in the **user's own timezone**, users with the app installed get a push:
+Every morning at 7:30 in the **user's own timezone**, users with the app installed get a push:
 "Your daily prediction is ready" (in their language). Tapping it should open the prediction screen.
 
 ## How it works
@@ -8,7 +8,7 @@ Every morning at 8:00 in the **user's own timezone**, users with the app install
 ```
 Flutter app ──POST /api/device-tokens──▶ Laravel (stores the FCM token)
                                               │
- scheduler (hourly) ─▶ predictions:notify ─▶ DailyPredictionReady ─▶ FcmChannel ─▶ FcmService ─▶ Firebase ─▶ phone
+ scheduler (every 15 min) ─▶ predictions:notify ─▶ DailyPredictionReady ─▶ FcmChannel ─▶ FcmService ─▶ Firebase ─▶ phone
 ```
 
 | Piece | File |
@@ -29,7 +29,7 @@ Sending more kinds of push later is one new class:
 1. Firebase console → your project → **Project settings → Service accounts → Generate new private key**.
 2. Save the downloaded file as `storage/app/firebase-credentials.json`. **Never commit it** (it is git-ignored).
    Or keep it elsewhere and set `FIREBASE_CREDENTIALS=/full/path/file.json` in `.env`.
-3. Optional in `.env`: `FCM_DAILY_HOUR=8` (local hour of the daily push).
+3. Optional in `.env`: `FCM_DAILY_HOUR=7` and `FCM_DAILY_MINUTE=30` (local time of the daily push: 07:30 by default).
 4. `php artisan migrate`
 5. Make sure the scheduler runs. On a server, one cron entry:
    `* * * * * cd /path/to/project && php artisan schedule:run >> /dev/null 2>&1`
@@ -113,7 +113,7 @@ Invalid or uninstalled tokens are deleted automatically when Firebase reports th
    - Mac/Linux: `base64 -w0 firebase-credentials.json` (Mac: `base64 -i firebase-credentials.json`)
    - Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("firebase-credentials.json"))`
 3. Railway → your service → **Variables** → add `FIREBASE_CREDENTIALS_JSON` = that text (raw JSON also works). Redeploy.
-4. Run the scheduler: add a **second Railway service** from the same repo with start command
-   `php artisan schedule:work` (the web service only runs `artisan serve`).
+4. Run the scheduler: either set `RUN_SCHEDULER=1` on the web service (`start.sh` then also runs `php artisan schedule:work`),
+   or add a **second Railway service** from the same repo with start command `php artisan schedule:work` and keep `RUN_SCHEDULER=0` on the web service. Never both.
 5. Test: `railway run php artisan fcm:test user@example.com` (or the service's shell).
 Never commit the `.json` file or the variable's value.

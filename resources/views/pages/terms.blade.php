@@ -2,7 +2,7 @@
 @section('title', 'Terms of Service')
 @section('content')
 <h1>Terms of Service</h1>
-<p class="muted">Last updated: {{ date('F j, Y') }} · {{ config('zodiac.company_name') }}</p>
+<p class="muted">Last updated: {{ config('zodiac.terms_updated') }} · {{ config('zodiac.company_name') }}</p>
 
 <p>By creating an account or using {{ config('app.name') }} (“the app”) you agree to these terms.</p>
 

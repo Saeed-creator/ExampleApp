@@ -14,9 +14,15 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
 
-        // Runs every hour; each run notifies the users whose local time is
-        // currently FCM_DAILY_HOUR, so everyone gets it once a day at their own 8 AM.
-        $schedule->command('predictions:notify')->hourly()->withoutOverlapping();
+        // Runs every 15 minutes (every real time zone is a multiple of 15 minutes from UTC, so some run always
+        // lands exactly on 07:30 local time). Each run notifies the users whose local time has just reached
+        // FCM_DAILY_HOUR:FCM_DAILY_MINUTE (07:30), once a day each. withoutOverlapping(30) releases its lock
+        // after 30 minutes, so a crashed run cannot block the schedule for a whole day.
+        $schedule->command('predictions:notify')->everyFifteenMinutes()->withoutOverlapping(30);
+
+        // Alert (log) when the next days have no predictions; remove expired login tokens.
+        $schedule->command('predictions:check')->dailyAt('06:00');
+        $schedule->command('sanctum:prune-expired --hours=24')->daily();
     }
 
     /**

@@ -25,12 +25,13 @@ class ForgotPasswordController extends Controller
         $response = response()->json([
             'message' => 'If an account exists for this email, a verification code is on its way.',
         ]);
-//
+
         $user = User::where('email', $request->email)->first();
 
         if (! $user) {
             return $response;
         }
+
         // At most one code email per address per cooldown window (stops email bombing).
         $cooldown = (int) config('password_reset.resend_cooldown_seconds');
 
@@ -38,12 +39,16 @@ class ForgotPasswordController extends Controller
             return $response;
         }
 
-        try {
-            $user->notify(new ResetCodeNotification($codes->issue($user->email)));
-        } catch (Throwable $e) {
-            // Keep the response identical to avoid revealing registered emails.
-            Log::error('Password reset email failed: '.$e->getMessage());
-        }
+        // The code is created and the email is sent AFTER the response has gone out, so the
+        // request takes the same time whether or not the email has an account (no timing leak).
+        app()->terminating(function () use ($user, $codes) {
+            try {
+                $user->notify(new ResetCodeNotification($codes->issue($user->email)));
+            } catch (Throwable $e) {
+                // Never reveal registered emails; just log the failure.
+                Log::error('Password reset email failed: '.$e->getMessage());
+            }
+        });
 
         return $response;
     }

@@ -6,5 +6,5 @@
 <div class="card">
     <p><strong>Email:</strong> <a href="mailto:{{ config('zodiac.support_email') }}">{{ config('zodiac.support_email') }}</a></p>
 </div>
-<p>To delete your account, see <a href="{{ url('/delete-account') }}">Delete account</a>.</p>
+<p>Forgot your password? Tap “Forgot password?” on the login screen: we email you a 6-digit code to choose a new one. To delete your account, see <a href="{{ url('/delete-account') }}">Delete account</a>.</p>
 @endsection
